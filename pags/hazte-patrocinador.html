@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hazte Patrocinador | Goiztiri F.S.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <!-- Franja superior -->
+      <div class="top-bar">
+        <div class="container top-bar-content">
+          <span class="top-info"
+            >TEMPORADA 2026/2027 • PASIÓN POR EL FÚTBOL SALA</span
+          >
+          <div class="social-links">
+            <a href="https://www.instagram.com/goiztiri_futbol_sala/" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="https://www.tiktok.com/@goiztirifs?lang=es" aria-label="TikTok"
+              ><i class="fa-brands fa-tiktok"></i
+            ></a>
+            <a href="https://www.facebook.com/goiztiri.agrupaciondeportiva" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo principal del header -->
+      <div class="header-main">
+        <div class="container header-grid">
+          <!-- Escudo del club encajado dentro del header -->
+          <div class="logo-wrapper">
+            <a href="../index.html" class="logo-link">
+              <img
+                src="../img/escudo.png"
+                alt="Escudo Goiztiri F.S."
+                class="club-logo"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('logoFallback').style.display =
+                    'flex';
+                "
+              />
+              <div
+                id="logoFallback"
+                class="logo-fallback"
+                style="display: none"
+              >
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>GOIZTIRI</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Zona derecha: buscador + accesos rápidos + barra de navegación -->
+          <div class="header-right">
+            <div class="header-tools">
+              <!-- Buscador estilo píldora -->
+              <form class="search-bar" id="searchForm">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Buscar equipos, socios o páginas..."
+                />
+                <button type="submit" aria-label="Buscar">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+              </form>
+
+              <!-- Info Contacto -->
+              <a href="mailto:goiztirifutsal@gmail.com" class="quick-contact">
+                <i class="fa-solid fa-envelope accent-icon"></i>
+                <div class="tool-text">
+                  <span class="tool-title">CONTACTA CON NOSOTROS</span>
+                  <span class="tool-sub">goiztirifutsal@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Botón menú móvil -->
+              <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Abrir menú"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+            </div>
+
+            <!-- Barra de navegación con corte diagonal -->
+            <nav class="main-nav" id="mainNav">
+              <ul class="nav-list">
+                <!-- CLUB -->
+                <li class="nav-item has-dropdown">
+                  <a href="club.html"
+                    >CLUB <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="club.html#historia-del-club"
+                        >Historia del Club</a
+                      >
+                    </li>
+                    <li><a href="club.html#palmares">Palmarés</a></li>
+                    <li>
+                      <a href="club.html#valores-estructura"
+                        >Estructura y Valores</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- PATROCINADORES -->
+                <li class="nav-item has-dropdown">
+                  <a href="patrocinadores.html"
+                    >PATROCINADORES <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="patrocinadores.html">Nuestros Patrocinadores</a>
+                    </li>
+                    <li>
+                      <a href="hazte-patrocinador.html">Hazte Patrocinador</a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- EQUIPOS -->
+                <li class="nav-item has-dropdown">
+                  EQUIPOS
+                  <ul class="dropdown dropdown-grid">
+                    <li><a href="equipo-1.html">Senior A Masc</a></li>
+                    <li><a href="equipo-2.html">Senior A Fem</a></li>
+                    <li><a href="equipo-3.html">Senior B Masc</a></li>
+                    <li><a href="equipo-4.html">Senior B Fem</a></li>
+                    <li><a href="equipo-5.html">Juvenil</a></li>
+                    <li><a href="equipo-6.html">Senior Fem C</a></li>
+                    <li><a href="equipo-7.html">Cadete</a></li>
+                    <li><a href="equipo-8.html">Infantil Masc</a></li>
+                  </ul>
+                </li>
+
+
+                <!-- SOCIOS -->
+                <li class="nav-item has-dropdown">
+                  <a href="socios.html"
+                    >SOCIOS <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown dropdown-wide">
+                    <li>
+                      <a href="sorteos.html">
+                        <span class="dropdown-title">Sorteos</span>
+                        <span class="dropdown-meta"
+                          >Realizados, por hacer y fechas</span
+                        >
+                      </a>
+                    </li>
+                    <li>
+                      <a href="descuentos.html">
+                        <span class="dropdown-title">Descuentos</span>
+                        <span class="dropdown-meta">Ventajas para socios</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- CONTACTO (sin dropdown, enlace directo) -->
+                <li class="nav-item">
+                  <a href="contacto.html">CONTACTO</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content become-sponsor-main">
+      <div class="container">
+        <!-- BLOQUE PRINCIPAL: IMPORTANCIA DEL PATROCINIO EN CLUBES DE BARRIO -->
+        <section
+          class="sponsor-pitch-section"
+          aria-labelledby="haztePatrocinadorHeading"
+        >
+          <div class="section-header-bar">
+            <h1 class="section-heading" id="haztePatrocinadorHeading">
+              HAZTE PATROCINADOR
+            </h1>
+            <span class="section-pill">APOYO AL DEPORTE BASE Y DE BARRIO</span>
+          </div>
+
+          <div class="sponsor-pitch-card">
+            <div class="sponsor-pitch-badge">
+              <i class="fa-solid fa-handshake-angle"></i>
+              <span>MOTOR DE NUESTRO PROYECTO</span>
+            </div>
+
+            <h2 class="sponsor-pitch-title">
+              En clubes familiares y de barrio como Goiztiri F.S., cada
+              patrocinio marca la diferencia
+            </h2>
+
+            <p class="sponsor-pitch-lead">
+              Nuestro día a día se construye cerca de casa, con familias,
+              jugadores, cuerpos técnicos y comercios que sienten los colores
+              del club. El respaldo de los patrocinadores permite sostener la
+              actividad de todos nuestros equipos, cuidar la formación de los
+              más jóvenes y hacer crecer el fútbol sala en Santurtzi.
+            </p>
+
+            <div class="sponsor-pillars-grid">
+              <div class="sponsor-pillar">
+                <i class="fa-solid fa-shirt"></i>
+                <h3>Equipaciones y material</h3>
+                <p>
+                  Ayuda directa para vestir a nuestros equipos y contar con
+                  balones y recursos de entrenamiento.
+                </p>
+              </div>
+              <div class="sponsor-pillar">
+                <i class="fa-solid fa-children"></i>
+                <h3>Cantera y base</h3>
+                <p>
+                  Facilita que niños y jóvenes disfruten del deporte en un
+                  entorno cercano, sano y formador.
+                </p>
+              </div>
+              <div class="sponsor-pillar">
+                <i class="fa-solid fa-store"></i>
+                <h3>Visibilidad de barrio</h3>
+                <p>
+                  Conecta tu negocio con familias, afición y seguidores del club
+                  en pista y en redes.
+                </p>
+              </div>
+            </div>
+
+            <p class="sponsor-pitch-cta-text">
+              Si tienes un negocio, comercio o empresa y quieres
+              <strong>obtener información sobre cómo ayudarnos</strong> y
+              conocer las opciones de colaboración, escríbenos por correo o
+              háblanos a través de nuestras redes sociales:
+            </p>
+          </div>
+        </section>
+
+        <!-- DOS CAJAS: IZQUIERDA EMAIL / DERECHA REDES SOCIALES -->
+        <section
+          class="sponsor-contact-split"
+          aria-label="Canales de información para patrocinadores"
+        >
+          <!-- CAJA IZQUIERDA: EMAIL -->
+          <article class="sponsor-channel-card sponsor-email-card">
+            <div class="sponsor-channel-header">
+              <div class="sponsor-channel-icon email-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <span class="sponsor-channel-kicker">CONTACTO DIRECTO</span>
+                <h2>Correo electrónico</h2>
+              </div>
+            </div>
+
+            <p class="sponsor-channel-desc">
+              Escríbenos para pedir nuestro dossier o consultar modalidades de
+              patrocinio y colaboración con el club.
+            </p>
+
+            <div class="sponsor-email-box">
+              <span class="sponsor-email-address" id="sponsorEmailText"
+                >goiztirifutsal@gmail.com</span
+              >
+              <button
+                type="button"
+                class="sponsor-copy-btn"
+                id="copySponsorEmailBtn"
+                aria-label="Copiar correo electrónico"
+              >
+                <i class="fa-regular fa-copy"></i> <span>Copiar</span>
+              </button>
+            </div>
+
+            <a
+              href="mailto:goiztirifutsal@gmail.com?subject=Informaci%C3%B3n%20sobre%20patrocinio%20-%20Goiztiri%20F.S."
+              class="sponsor-action-btn"
+            >
+              <i class="fa-solid fa-paper-plane"></i> Enviar correo ahora
+            </a>
+          </article>
+
+          <!-- CAJA DERECHA: REDES SOCIALES -->
+          <article class="sponsor-channel-card sponsor-social-card">
+            <div class="sponsor-channel-header">
+              <div class="sponsor-channel-icon social-icon">
+                <i class="fa-solid fa-share-nodes"></i>
+              </div>
+              <div>
+                <span class="sponsor-channel-kicker">MENSAJE Y COMUNIDAD</span>
+                <h2>Redes sociales</h2>
+              </div>
+            </div>
+
+            <p class="sponsor-channel-desc">
+              También puedes enviarnos un mensaje directo o seguir el día a día
+              del club en nuestros canales oficiales:
+            </p>
+
+            <div class="sponsor-social-links">
+              <a
+                href="https://www.instagram.com/goiztiri_futbol_sala/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sponsor-net-link net-ig"
+              >
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+                <i class="fa-solid fa-arrow-up-right-from-square net-arrow"></i>
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@goiztirifs?lang=es"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sponsor-net-link net-tt"
+              >
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+                <i class="fa-solid fa-arrow-up-right-from-square net-arrow"></i>
+              </a>
+
+              <a
+                href="https://www.facebook.com/goiztiri.agrupaciondeportiva"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sponsor-net-link net-fb"
+              >
+                <i class="fa-brands fa-facebook-f"></i>
+                <span>Facebook</span>
+                <i class="fa-solid fa-arrow-up-right-from-square net-arrow"></i>
+              </a>
+
+              <a
+                href="https://t.me/goiztiri"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sponsor-net-link net-tg"
+              >
+                <i class="fa-brands fa-telegram"></i>
+                <span>Telegram</span>
+                <i class="fa-solid fa-arrow-up-right-from-square net-arrow"></i>
+              </a>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER DEL CLUB -->
+    <footer class="site-footer">
+      <div class="footer-top-band">
+        <div class="container footer-top-inner">
+          <div class="footer-brand">
+            <img src="../img/escudo.png" alt="Escudo Goiztiri F.S." />
+            <div>
+              <strong>GOIZTIRI F.S.</strong>
+              <span>Club Deportivo de Fútbol Sala • Kabiezes</span>
+            </div>
+          </div>
+
+          <div class="footer-quick-links">
+            <a href="club.html">Club</a>
+            <a href="patrocinadores.html">Patrocinadores</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="admin.html">Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-bar">
+        <div class="container footer-legal-inner">
+          <div class="footer-legal-left">
+            <a href="politica-cookies.html">POLÍTICA DE COOKIES</a>
+            <span>|</span>
+            <button
+              type="button"
+              class="footer-cookie-btn"
+              id="openCookieSettingsBtn"
+            >
+              CONFIGURAR COOKIES
+            </button>
+            <span>|</span>
+            <a href="aviso-legal.html">AVISO LEGAL</a>
+            <span>|</span>
+            <a href="politica-privacidad.html">POLÍTICA DE PRIVACIDAD</a>
+          </div>
+
+          <div class="footer-legal-right">
+            <a href="condiciones-sorteos.html"
+              >CONDICIONES GENERALES DE SORTEOS Y PROMOCIONES EN REDES
+              SOCIALES</a
+            >
+            <span>|</span>
+            <a href="transparencia.html">TRANSPARENCIA</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script>
+      (function () {
+        const copyBtn = document.getElementById("copySponsorEmailBtn");
+        const emailEl = document.getElementById("sponsorEmailText");
+        if (!copyBtn || !emailEl) return;
+
+        copyBtn.addEventListener("click", async () => {
+          const email = emailEl.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(email);
+            const label = copyBtn.querySelector("span");
+            if (label) {
+              const prev = label.textContent;
+              label.textContent = "Copiado";
+              setTimeout(() => {
+                label.textContent = prev;
+              }, 1800);
+            }
+          } catch (e) {
+            // Fallback silencioso si el navegador bloquea el portapapeles
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senior B Fem | Goiztiri F.S.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-equipo-orden="4">
+    <header class="main-header">
+      <!-- Franja superior -->
+      <div class="top-bar">
+        <div class="container top-bar-content">
+          <span class="top-info"
+            >TEMPORADA 2026/2027 • PASIÓN POR EL FÚTBOL SALA</span
+          >
+          <div class="social-links">
+            <a href="https://www.instagram.com/goiztiri_futbol_sala/" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="https://www.tiktok.com/@goiztirifs?lang=es" aria-label="TikTok"
+              ><i class="fa-brands fa-tiktok"></i
+            ></a>
+            <a href="https://www.facebook.com/goiztiri.agrupaciondeportiva" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo principal del header -->
+      <div class="header-main">
+        <div class="container header-grid">
+          <!-- Escudo del club encajado dentro del header -->
+          <div class="logo-wrapper">
+            <a href="../index.html" class="logo-link">
+              <img
+                src="../img/escudo.png"
+                alt="Escudo Goiztiri F.S."
+                class="club-logo"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('logoFallback').style.display =
+                    'flex';
+                "
+              />
+              <div
+                id="logoFallback"
+                class="logo-fallback"
+                style="display: none"
+              >
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>GOIZTIRI</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Zona derecha: buscador + accesos rápidos + barra de navegación -->
+          <div class="header-right">
+            <div class="header-tools">
+              <!-- Buscador estilo píldora -->
+              <form class="search-bar" id="searchForm">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Buscar equipos, socios o páginas..."
+                />
+                <button type="submit" aria-label="Buscar">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+              </form>
+
+              <!-- Info Contacto -->
+              <a href="mailto:goiztirifutsal@gmail.com" class="quick-contact">
+                <i class="fa-solid fa-envelope accent-icon"></i>
+                <div class="tool-text">
+                  <span class="tool-title">CONTACTA CON NOSOTROS</span>
+                  <span class="tool-sub">goiztirifutsal@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Botón menú móvil -->
+              <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Abrir menú"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+            </div>
+
+            <!-- Barra de navegación con corte diagonal -->
+            <nav class="main-nav" id="mainNav">
+              <ul class="nav-list">
+                <!-- CLUB -->
+                <li class="nav-item has-dropdown">
+                  <a href="club.html"
+                    >CLUB <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="club.html#historia-del-club"
+                        >Historia del Club</a
+                      >
+                    </li>
+                    <li><a href="club.html#palmares">Palmarés</a></li>
+                    <li>
+                      <a href="club.html#valores-estructura"
+                        >Estructura y Valores</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- PATROCINADORES -->
+                <li class="nav-item has-dropdown">
+                  <a href="patrocinadores.html"
+                    >PATROCINADORES <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="patrocinadores.html">Nuestros Patrocinadores</a>
+                    </li>
+                    <li>
+                      <a href="hazte-patrocinador.html">Hazte Patrocinador</a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- EQUIPOS -->
+                <li class="nav-item has-dropdown">
+                  <a href="equipos.html"
+                    >EQUIPOS <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown dropdown-grid">
+                    <li><a href="equipo-1.html">Senior A Masc</a></li>
+                    <li><a href="equipo-2.html">Senior A Fem</a></li>
+                    <li><a href="equipo-3.html">Senior B Masc</a></li>
+                    <li><a href="equipo-4.html">Senior B Fem</a></li>
+                    <li><a href="equipo-5.html">Juvenil</a></li>
+                    <li><a href="equipo-6.html">Senior Fem C</a></li>
+                    <li><a href="equipo-7.html">Cadete</a></li>
+                    <li><a href="equipo-8.html">Infantil Masc</a></li>
+                  </ul>
+                </li>
+
+
+                <!-- SOCIOS -->
+                <li class="nav-item has-dropdown">
+                  <a href="socios.html"
+                    >SOCIOS <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown dropdown-wide">
+                    <li>
+                      <a href="sorteos.html">
+                        <span class="dropdown-title">Sorteos</span>
+                        <span class="dropdown-meta"
+                          >Realizados, por hacer y fechas</span
+                        >
+                      </a>
+                    </li>
+                    <li>
+                      <a href="descuentos.html">
+                        <span class="dropdown-title">Descuentos</span>
+                        <span class="dropdown-meta">Ventajas para socios</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- CONTACTO (sin dropdown, enlace directo) -->
+                <li class="nav-item">
+                  <a href="contacto.html">CONTACTO</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content team-main">
+      <div class="container">
+        <!-- APARTADO 1: COMPOSICIÓN DE LA PLANTILLA -->
+        <section
+          id="composicion-plantilla"
+          class="team-section"
+          aria-labelledby="composicionHeading"
+        >
+          <div class="section-header-bar">
+            <h2 class="section-heading" id="composicionHeading">
+              COMPOSICIÓN DE LA PLANTILLA
+            </h2>
+            <span class="section-pill">CUERPO TÉCNICO Y JUGADORES</span>
+          </div>
+
+          <div class="squad-split-grid">
+            <!-- CAJA IZQUIERDA: ENTRENADORES -->
+            <article class="squad-box">
+              <div class="squad-box-header">
+                <div class="squad-box-title-group">
+                  <h3 class="squad-box-title">ENTRENADORES</h3>
+                  <span class="squad-count-badge" id="coachesCount">2</span>
+                </div>
+              </div>
+
+              <div class="squad-table-wrap">
+                <table class="squad-table">
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Designación</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coachesTableBody">
+                    <tr>
+                      <td><strong>Por definir</strong></td>
+                      <td>Primer Entrenador/a</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Por definir</strong></td>
+                      <td>Segundo/a Entrenador/a / Delegado/a</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- CAJA DERECHA: JUGADORES -->
+            <article class="squad-box">
+              <div class="squad-box-header">
+                <div class="squad-box-title-group">
+                  <h3 class="squad-box-title">JUGADORES</h3>
+                  <span class="squad-count-badge" id="playersCount">0</span>
+                </div>
+              </div>
+
+              <div class="squad-table-wrap">
+                <table class="squad-table">
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Posición</th>
+                      <th class="col-center">Dorsal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="playersTableBody">
+                    <tr>
+                      <td><strong>Jugador 1</strong></td>
+                      <td>Cierre</td>
+                      <td class="col-center">
+                        <span class="dorsal-pill">4</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Jugador 2</strong></td>
+                      <td>Ala</td>
+                      <td class="col-center">
+                        <span class="dorsal-pill">7</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Jugador 3</strong></td>
+                      <td>Pívot</td>
+                      <td class="col-center">
+                        <span class="dorsal-pill">9</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- APARTADO 2: ÚLTIMO RESULTADO -->
+        <section
+          id="ultimos-resultados"
+          class="team-section"
+          aria-labelledby="ultimoResultadoEquipoHeading"
+        >
+          <div class="section-header-bar">
+            <h2 class="section-heading" id="ultimoResultadoEquipoHeading">
+              ÚLTIMO RESULTADO
+            </h2>
+            <span class="section-pill">ÚLTIMA JORNADA</span>
+          </div>
+
+          <div class="team-match-box" id="teamLastResultBox">
+            <p style="margin: 0; color: #64748b; font-size: 0.88rem">
+              Cargando último resultado...
+            </p>
+          </div>
+        </section>
+
+        <!-- APARTADO 3: PRÓXIMO PARTIDO -->
+        <section
+          id="proximo-partido"
+          class="team-section"
+          aria-labelledby="proximoPartidoEquipoHeading"
+        >
+          <div class="section-header-bar">
+            <h2 class="section-heading" id="proximoPartidoEquipoHeading">
+              PRÓXIMO PARTIDO
+            </h2>
+            <span class="section-pill">PRÓXIMA CITA</span>
+          </div>
+
+          <div class="team-match-box" id="teamNextMatchBox">
+            <p style="margin: 0; color: #64748b; font-size: 0.88rem">
+              Cargando próximo partido...
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER DEL CLUB -->
+    <footer class="site-footer">
+      <div class="footer-top-band">
+        <div class="container footer-top-inner">
+          <div class="footer-brand">
+            <img src="../img/escudo.png" alt="Escudo Goiztiri F.S." />
+            <div>
+              <strong>GOIZTIRI F.S.</strong>
+              <span>Club Deportivo de Fútbol Sala • Kabiezes</span>
+            </div>
+          </div>
+
+          <div class="footer-quick-links">
+            <a href="club.html">Club</a>
+            <a href="patrocinadores.html">Patrocinadores</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="admin.html">Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-bar">
+        <div class="container footer-legal-inner">
+          <div class="footer-legal-left">
+            <a href="politica-cookies.html">POLÍTICA DE COOKIES</a>
+            <span>|</span>
+            <button
+              type="button"
+              class="footer-cookie-btn"
+              id="openCookieSettingsBtn"
+            >
+              CONFIGURAR COOKIES
+            </button>
+            <span>|</span>
+            <a href="aviso-legal.html">AVISO LEGAL</a>
+            <span>|</span>
+            <a href="politica-privacidad.html">POLÍTICA DE PRIVACIDAD</a>
+          </div>
+
+          <div class="footer-legal-right">
+            <a href="condiciones-sorteos.html"
+              >CONDICIONES GENERALES DE SORTEOS Y PROMOCIONES EN REDES
+              SOCIALES</a
+            >
+            <span>|</span>
+            <a href="transparencia.html">TRANSPARENCIA</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../scripts/firebase-config.js"></script>
+    <script src="../scripts/datos-club.js"></script>
+    <script src="../scripts/equipo-ficha.js"></script>
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>

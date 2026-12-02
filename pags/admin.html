@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Admin | Goiztiri F.S.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <style>
+      .admin-wrapper {
+        padding: 40px 0 70px;
+      }
+      .admin-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 24px;
+        box-shadow: 0 2px 6px rgba(7, 11, 43, 0.04);
+        margin-bottom: 28px;
+      }
+      .login-card {
+        max-width: 420px;
+        margin: 40px auto;
+      }
+      .admin-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .form-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .form-group label {
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #070b2b;
+      }
+      .form-group input,
+      .form-group select {
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 0.88rem;
+      }
+      .checkbox-inline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #070b2b;
+        cursor: pointer;
+        margin-top: 6px;
+      }
+      .admin-teams-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .admin-team-card {
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid #0023ff;
+        border-radius: 6px;
+        padding: 16px;
+        background: #f8fafc;
+      }
+      .admin-team-card h3 {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #070b2b;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+      .btn-admin {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+      .btn-admin:hover {
+        opacity: 0.9;
+      }
+      .btn-primary {
+        background: #0023ff;
+        color: #ffffff;
+      }
+      .btn-dark {
+        background: #070b2b;
+        color: #ffffff;
+      }
+      .btn-outline {
+        background: #eef2ff;
+        color: #0023ff;
+        border: 1px solid #c7d2fe;
+      }
+      .btn-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 7px 11px;
+        font-size: 0.75rem;
+      }
+      .status-msg {
+        padding: 10px 14px;
+        border-radius: 4px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .status-msg.ok {
+        display: block;
+        background: #dcfce7;
+        color: #166534;
+      }
+      .status-msg.err {
+        display: block;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .upcoming-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        background: #f8fafc;
+        margin-bottom: 10px;
+      }
+      @media (max-width: 1024px) {
+        .admin-teams-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 680px) {
+        .admin-teams-grid,
+        .form-grid-2,
+        .form-grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <!-- Franja superior -->
+      <div class="top-bar">
+        <div class="container top-bar-content">
+          <span class="top-info"
+            >TEMPORADA 2026/2027 • PASIÓN POR EL FÚTBOL SALA</span
+          >
+          <div class="social-links">
+            <a href="https://www.instagram.com/goiztiri_futbol_sala/" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="https://www.tiktok.com/@goiztirifs?lang=es" aria-label="TikTok"
+              ><i class="fa-brands fa-tiktok"></i
+            ></a>
+            <a href="https://www.facebook.com/goiztiri.agrupaciondeportiva" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo principal del header -->
+      <div class="header-main">
+        <div class="container header-grid">
+          <!-- Escudo del club encajado dentro del header -->
+          <div class="logo-wrapper">
+            <a href="../index.html" class="logo-link">
+              <img
+                src="../img/escudo.png"
+                alt="Escudo Goiztiri F.S."
+                class="club-logo"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('logoFallback').style.display =
+                    'flex';
+                "
+              />
+              <div
+                id="logoFallback"
+                class="logo-fallback"
+                style="display: none"
+              >
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>GOIZTIRI</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Zona derecha: buscador + accesos rápidos + barra de navegación -->
+          <div class="header-right">
+            <div class="header-tools">
+              <!-- Buscador estilo píldora -->
+              <form class="search-bar" id="searchForm">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Buscar equipos, socios o páginas..."
+                />
+                <button type="submit" aria-label="Buscar">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+              </form>
+
+              <!-- Info Contacto -->
+              <a href="mailto:goiztirifutsal@gmail.com" class="quick-contact">
+                <i class="fa-solid fa-envelope accent-icon"></i>
+                <div class="tool-text">
+                  <span class="tool-title">CONTACTA CON NOSOTROS</span>
+                  <span class="tool-sub">goiztirifutsal@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Botón menú móvil -->
+              <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Abrir menú"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+            </div>
+
+            <!-- Barra de navegación con corte diagonal -->
+            <nav class="main-nav" id="mainNav">
+              <ul class="nav-list">
+                <!-- CLUB -->
+                <li class="nav-item has-dropdown">
+                  <a href="club.html"
+                    >CLUB <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li><a href="club.html#historia-del-club">Historia del Club</a></li>
+                    <li><a href="club.html#palmares">Palmarés</a></li>
+                    <li><a href="club.html#valores-estructura">Estructura y Valores</a></li>
+                  </ul>
+                </li>
+
+                <!-- PATROCINADORES -->
+                <li class="nav-item has-dropdown">
+                  <a href="patrocinadores.html"
+                    >PATROCINADORES <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="patrocinadores.html"
+                        >Nuestros Patrocinadores</a
+                      >
+                    </li>
+                    <li>
+                      <a href="hazte-patrocinador.html"
+                        >Hazte Patrocinador</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- EQUIPOS -->
+                <li class="nav-item has-dropdown">
+                  <a href="equipos.html"
+                    >EQUIPOS <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown dropdown-grid">
+                    <li><a href="equipo-1.html">Senior A Masc</a></li>
+                    <li><a href="equipo-2.html">Senior A Fem</a></li>
+                    <li><a href="equipo-3.html">Senior B Masc</a></li>
+                    <li><a href="equipo-4.html">Senior B Fem</a></li>
+                    <li><a href="equipo-5.html">Juvenil</a></li>
+                    <li><a href="equipo-6.html">Senior Fem C</a></li>
+                    <li><a href="equipo-7.html">Cadete</a></li>
+                    <li><a href="equipo-8.html">Infantil Masc</a></li>
+                  </ul>
+                </li>
+
+
+                <!-- SOCIOS -->
+                <li class="nav-item has-dropdown">
+                  <a href="socios.html"
+                    >SOCIOS <i class="fa-solid fa-chevron-down"></i
+                  ></a>
+                  <ul class="dropdown dropdown-wide">
+                    <li>
+                      <a href="sorteos.html">
+                        <span class="dropdown-title">Sorteos</span>
+                        <span class="dropdown-meta"
+                          >Realizados, por hacer y fechas</span
+                        >
+                      </a>
+                    </li>
+                    <li>
+                      <a href="descuentos.html">
+                        <span class="dropdown-title">Descuentos</span>
+                        <span class="dropdown-meta">Ventajas para socios</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- CONTACTO (sin dropdown, enlace directo) -->
+                <li class="nav-item">
+                  <a href="contacto.html">CONTACTO</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-wrapper">
+      <div class="container">
+        <div id="adminStatusMsg" class="status-msg"></div>
+
+        <!-- PANTALLA DE LOGIN -->
+        <section id="loginSection" class="admin-box login-card">
+          <div class="section-header-bar" style="margin-bottom: 18px">
+            <h1 class="section-heading">ACCESO ADMIN</h1>
+          </div>
+
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="adminEmail"
+                required
+                placeholder="admin@goiztirifs.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Contraseña</label>
+              <input
+                type="password"
+                id="adminPassword"
+                required
+                placeholder="••••••••"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn-admin btn-primary"
+              style="width: 100%; justify-content: center"
+            >
+              <i class="fa-solid fa-right-to-bracket"></i> Entrar al panel
+            </button>
+          </form>
+        </section>
+
+        <!-- PANEL PRIVADO (OCULTO HASTA INICIAR SESIÓN) -->
+        <section id="panelSection" style="display: none">
+          <div class="admin-topbar">
+            <div>
+              <h1 class="section-heading">PANEL DE GESTIÓN • GOIZTIRI F.S.</h1>
+              <p
+                id="adminUserEmail"
+                style="font-size: 0.82rem; color: #475569; margin-top: 4px"
+              ></p>
+            </div>
+
+            <div class="admin-actions">
+              <button
+                type="button"
+                id="btnSeedFirebase"
+                class="btn-admin btn-outline"
+              >
+                <i class="fa-solid fa-cloud-arrow-up"></i> Cargar datos base en
+                Firebase
+              </button>
+              <button type="button" id="btnLogout" class="btn-admin btn-dark">
+                <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+              </button>
+            </div>
+          </div>
+
+          <!-- BLOQUE 1: ÚLTIMOS RESULTADOS DE LOS 8 EQUIPOS -->
+          <div class="admin-box">
+            <div class="section-header-bar">
+              <h2 class="section-heading">1. ÚLTIMOS RESULTADOS (8 EQUIPOS)</h2>
+              <button
+                type="button"
+                id="btnSaveResultados"
+                class="btn-admin btn-primary"
+              >
+                <i class="fa-solid fa-floppy-disk"></i> Guardar los 8 resultados
+              </button>
+            </div>
+
+            <div id="adminTeamsContainer" class="admin-teams-grid"></div>
+          </div>
+
+          <!-- BLOQUE 2: PRÓXIMOS PARTIDOS -->
+          <div class="admin-box">
+            <div class="section-header-bar">
+              <h2 class="section-heading">2. PRÓXIMOS PARTIDOS</h2>
+            </div>
+
+            <form
+              id="formNuevoProximo"
+              style="
+                margin-bottom: 24px;
+                padding-bottom: 18px;
+                border-bottom: 1px solid #e2e8f0;
+              "
+            >
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="proxFechaISO">Fecha y hora del partido</label>
+                  <input type="datetime-local" id="proxFechaISO" required />
+                </div>
+                <div class="form-group">
+                  <label for="proxFechaTexto">Texto visible fecha</label>
+                  <input
+                    type="text"
+                    id="proxFechaTexto"
+                    required
+                    placeholder="SÁBADO 5 DIC 2026 • 18:00"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proxCompeticion">Competición / Categoría</label>
+                  <input
+                    type="text"
+                    id="proxCompeticion"
+                    required
+                    placeholder="LIGA VASCA • SENIOR"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="proxPabellon">Pabellón</label>
+                  <input
+                    type="text"
+                    id="proxPabellon"
+                    required
+                    placeholder="Polideportivo Kabiezes"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proxLocal">Equipo Local</label>
+                  <input
+                    type="text"
+                    id="proxLocal"
+                    required
+                    placeholder="Goiztiri F.S."
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proxVisitante">Equipo Visitante</label>
+                  <input
+                    type="text"
+                    id="proxVisitante"
+                    required
+                    placeholder="Rival F.S."
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="proxEscudoLocal">Escudo Local (ruta)</label>
+                  <input
+                    type="text"
+                    id="proxEscudoLocal"
+                    value="img/escudo.png"
+                    placeholder="img/escudo.png o vacío"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proxEscudoVisitante"
+                    >Escudo Visitante (ruta)</label
+                  >
+                  <input
+                    type="text"
+                    id="proxEscudoVisitante"
+                    value=""
+                    placeholder="img/escudo.png o vacío"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proxEnlace">Enlace ficha equipo</label>
+                  <input
+                    type="text"
+                    id="proxEnlace"
+                    value="pags/equipo-1.html#proximo-partido"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-admin btn-primary">
+                <i class="fa-solid fa-plus"></i> Añadir próximo partido
+              </button>
+            </form>
+
+            <div id="adminProximosList"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- FOOTER DEL CLUB -->
+    <footer class="site-footer">
+      <div class="footer-top-band">
+        <div class="container footer-top-inner">
+          <div class="footer-brand">
+            <img src="../img/escudo.png" alt="Escudo Goiztiri F.S." />
+            <div>
+              <strong>GOIZTIRI F.S.</strong>
+              <span>Club Deportivo de Fútbol Sala • Kabiezes</span>
+            </div>
+          </div>
+
+          <div class="footer-quick-links">
+            <a href="club.html">Club</a>
+            <a href="patrocinadores.html">Patrocinadores</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="admin.html">Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-bar">
+        <div class="container footer-legal-inner">
+          <div class="footer-legal-left">
+            <a href="politica-cookies.html">POLÍTICA DE COOKIES</a>
+            <span>|</span>
+            <button
+              type="button"
+              class="footer-cookie-btn"
+              id="openCookieSettingsBtn"
+            >
+              CONFIGURAR COOKIES
+            </button>
+            <span>|</span>
+            <a href="aviso-legal.html">AVISO LEGAL</a>
+            <span>|</span>
+            <a href="politica-privacidad.html">POLÍTICA DE PRIVACIDAD</a>
+          </div>
+
+          <div class="footer-legal-right">
+            <a href="condiciones-sorteos.html"
+              >CONDICIONES GENERALES DE SORTEOS Y PROMOCIONES EN REDES
+              SOCIALES</a
+            >
+            <span>|</span>
+            <a href="transparencia.html">TRANSPARENCIA</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../scripts/firebase-config.js"></script>
+    <script src="../scripts/datos-club.js"></script>
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/admin.js"></script>
+  </body>
+</html>
